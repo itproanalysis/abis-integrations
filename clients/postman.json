@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "ABIS public interior consulting",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "search_interior_answers",
+      "request": {
+        "method": "GET",
+        "url": "https://abis.now/api/public/interior/search?q=kitchen%20storage"
+      }
+    },
+    {
+      "name": "get_interior_answer",
+      "request": {
+        "method": "GET",
+        "url": "https://abis.now/api/public/interior/answers/kitchen-storage"
+      }
+    },
+    {
+      "name": "start_interior_design",
+      "request": {
+        "method": "GET",
+        "url": "https://abis.now/api/public/interior/design-start?inputKind=floorplan&source=mcp&needs=layout,circulation"
+      }
+    },
+    {
+      "name": "get_interior_styles",
+      "request": {
+        "method": "GET",
+        "url": "https://abis.now/api/public/interior/styles?source=mcp&room=kitchen&needs=storage,circulation"
+      }
+    },
+    {
+      "name": "get_consultation_options",
+      "request": {
+        "method": "GET",
+        "url": "https://abis.now/api/public/interior/consultation"
+      }
+    },
+    {
+      "name": "search_construction_cases",
+      "request": {
+        "method": "GET",
+        "url": "https://abis.now/api/public/interior/cases?id=1840876"
+      }
+    },
+    {
+      "name": "get_construction_services",
+      "request": {
+        "method": "GET",
+        "url": "https://abis.now/api/public/interior/services"
+      }
+    },
+    {
+      "name": "get_service_areas",
+      "request": {
+        "method": "GET",
+        "url": "https://abis.now/api/public/interior/areas"
+      }
+    }
+  ]
+}

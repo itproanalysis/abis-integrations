@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "abis": {
+      "type": "remote",
+      "url": "https://abis.now/api/mcp/public",
+      "enabled": true
+    }
+  }
+}

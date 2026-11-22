@@ -1,0 +1,13 @@
+{
+  "type": "mcp",
+  "server_label": "abis",
+  "server_url": "https://abis.now/api/mcp/public",
+  "allowed_tools": [
+    "search_interior_answers",
+    "get_interior_answer",
+    "get_interior_styles",
+    "start_interior_design",
+    "search_construction_cases",
+    "get_consultation_options"
+  ]
+}

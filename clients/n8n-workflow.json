@@ -1,0 +1,67 @@
+{
+  "name": "ABIS — 공개 시안 컨설팅 준비 링크 시험",
+  "active": false,
+  "nodes": [
+    {
+      "id": "abis-manual",
+      "name": "수동 시험",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "abis-public-guide",
+      "name": "시안 컨설팅 준비",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        250,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://abis.now/api/public/interior/styles",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "source",
+              "value": "mcp"
+            },
+            {
+              "name": "room",
+              "value": "kitchen"
+            },
+            {
+              "name": "needs",
+              "value": "storage,circulation"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "수동 시험": {
+      "main": [
+        [
+          {
+            "node": "시안 컨설팅 준비",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

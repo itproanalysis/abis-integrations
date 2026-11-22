@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "abis": {
+      "type": "streamable-http",
+      "url": "https://abis.now/api/mcp/public",
+      "disabled": false
+    }
+  }
+}

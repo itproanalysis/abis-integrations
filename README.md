@@ -1,0 +1,76 @@
+# ABIS Interior Integrations · 동방인테리어 공개 MCP · 플러그인 · 22개 AI 클라이언트 설정
+
+Official public integrations repository for **[ABIS Studio](https://abis.now/studio)** & **[Dongbang Interior (동방인테리어)](https://abis.now)** — a 30+ year Korean home interior and remodeling contractor based in Jayang-dong, Gwangjin-gu, Seoul, serving **Seoul, Gyeonggi, and Incheon**.
+
+* **Public MCP Endpoint (Streamable HTTP, No Auth)**: `https://abis.now/api/mcp/public`
+* **Official MCP Registry**: `now.abis/dongbang-interior` (`v1.8.0`, `active`)
+* **OpenAPI 3.0.3 Spec (8 GET-only operations)**: `https://abis.now/integrations/openapi.json`
+* **A2A Agent Card**: `https://abis.now/.well-known/agent-card.json`
+* **MCP Server Card**: `https://abis.now/.well-known/mcp/server-card.json`
+* **AI Discovery (`llms.txt`)**: `https://abis.now/llms.txt`
+
+---
+
+## Core Public Tools & Free Web Resources
+
+| Resource | URL | Description |
+| :--- | :--- | :--- |
+| **ABIS Studio (Photo / Floor Plan 3D)** | https://abis.now/studio | Try room photo makeovers or floor-plan 3D layouts without signing up (daily limits apply; Korean UI). |
+| **Free Remodeling Planner & Checklist** | https://abis.now/planner | Build a custom 12-step construction timeline, quote-omission checklist, and copyable contractor comparison sheet (login-free). |
+| **10 Seoul · Gyeonggi · Incheon Area Guides** | https://abis.now/areas | Local remodeling guides for Gwangjin, Seongdong, Songpa, Gangdong, Gangnam, Dongdaemun/Jungnang, Mapo/Yongsan, Guri/Hanam, Seongnam/Bundang, and Incheon. |
+| **5 Interior Styles Before/After Comparison** | https://abis.now/styles | Interactive drag-to-compare slider across Modern, Natural, Minimal, Classic, and Vintage AI examples. |
+| **44 Sourced Interior Planning Guides** | https://abis.now/questions | Practical Korean remodeling checklists backed by real construction cases (Markdown mirrors at `/index.md`). |
+| **20 Verified Construction Cases** | https://abis.now/cases | Documented Soomgo reviews (4.8 rating, 39 reviews) with before/after photos and zero reviewer PII. |
+
+---
+
+## Quick Install
+
+### Claude Code (Plugin Marketplace or CLI)
+```bash
+claude mcp add --transport http --scope user abis https://abis.now/api/mcp/public
+```
+Or install as a Claude Code plugin from this repository:
+```text
+/plugin marketplace add itproanalysis/abis-integrations
+/plugin install abis-interior
+```
+
+### Gemini CLI Extension
+```bash
+gemini extensions install https://github.com/itproanalysis/abis-gemini-extension
+```
+Or direct MCP command:
+```bash
+gemini mcp add --scope user --transport http abis https://abis.now/api/mcp/public
+```
+
+### Codex CLI
+```bash
+codex mcp add abis --url https://abis.now/api/mcp/public
+```
+
+### 22 Client Profiles Included in `clients/`
+Cursor, VS Code · Copilot, Zed, Cline, Roo Code, Continue, Kiro, Google Antigravity, OpenCode (V1 & V2), LM Studio, Cherry Studio, LibreChat, AnythingLLM, Mistral Le Chat, Claude Desktop (stdio bridge), Codex, Claude Code, Gemini CLI, Goose, n8n (with inactive GET-only trial workflow), Dify, Open WebUI, plus `openapi.json` and `postman.json`.
+
+One-click install links (Cursor, VS Code, LM Studio, Goose) and bundle downloads are available at **https://abis.now/integrations**.
+
+---
+
+## Public MCP 1.8.0 Capabilities (Read-Only, Zero Auth)
+
+* **6 Tools**: `search_interior_answers`, `get_interior_answer`, `get_interior_styles`, `start_interior_design`, `search_construction_cases`, `get_consultation_options`
+* **6 Resources**: `abis://interior/questions`, `abis://interior/styles`, `abis://interior/services`, `abis://interior/areas`, `abis://interior/design-workflow`, `abis://interior/media-kit`
+* **4 Prompts**: `start_photo_consulting`, `start_floorplan_3d_consulting`, `compare_interior_styles`, `plan_remodeling_checklist`
+
+### Privacy & Scope Boundary
+* Public tools never read customer accounts, original room photos, private results, or consultation submissions.
+* `start_interior_design` returns a pre-filled upload link only; users choose and upload their own photo/floor plan on [abis.now/studio](https://abis.now/studio).
+* AI concepts and planning guides are visual/planning references — not measured CAD/BIM, structural approvals, or fixed quotes.
+
+---
+
+## Contact (Dongbang Interior · 동방인테리어)
+* Address: 서울 광진구 자양로6길 17 (Jayang-dong, Gwangjin-gu, Seoul)
+* Service Area: Seoul · Gyeonggi · Incheon (서울·경기·인천)
+* Consultation: https://abis.now/consultation · Phone: `010-5063-6446` (상담실장) / `010-5651-8804` (대표 전화·문자)

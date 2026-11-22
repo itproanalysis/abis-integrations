@@ -1,0 +1,136 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "abis-interior",
+  "version": "1.8.0",
+  "description": "Start an ABIS room photo makeover or 3D floor-plan proposal, compare five interior styles, read public interior guidance and find documented construction cases.",
+  "author": {
+    "name": "ABIS",
+    "url": "https://abis.now"
+  },
+  "homepage": "https://abis.now/integrations",
+  "keywords": [
+    "interior",
+    "home",
+    "remodeling",
+    "Korean",
+    "Seoul",
+    "design",
+    "floorplan",
+    "3d",
+    "before-after",
+    "style-comparison"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ABIS",
+        "shortDescription": "Room photo makeovers and 3D floor plans",
+        "longDescription": "Use ABIS to see your own space redesigned. Start a room-photo makeover or a 3D layout from a floor-plan image. ABIS Studio turns one upload into a visual concept and consulting proposal with PDF and sharing. The six public tools prepare the website entry and provide guidance, style choices, verified case references and contact links. Users choose their files and start generation on ABIS Studio. Website limits apply.",
+        "developerName": "ABIS",
+        "category": "Other",
+        "capabilities": [
+          "Search interior answers",
+          "Read planning checklists",
+          "Room photo makeovers and 3D floor plans",
+          "Search real construction cases",
+          "Find consultation options"
+        ],
+        "websiteURL": "https://abis.now/integrations",
+        "supportURL": "https://abis.now/consultation",
+        "privacyPolicyURL": "https://abis.now/legal/privacy",
+        "termsOfServiceURL": "https://abis.now/legal/terms",
+        "defaultPrompt": [
+          "우리 집 주방 사진으로 내추럴한 시안을 만들고 싶어요. 수납을 더 편하게 바꿔주세요.",
+          "이 평면도를 3D로 보고 싶어요. 가구 배치와 동선도 제안해줘.",
+          "사진 한 장으로 우리 집 인테리어 전후 시안을 만들고 싶어요."
+        ],
+        "brandColor": "#344C3D",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Read small living-room planning guidance",
+              "prompt": "좁은 거실 가구 배치를 어떻게 계획하면 좋을까요?",
+              "tools_triggered": "search_interior_answers, get_interior_answer",
+              "expected_behavior": "Return the small-living-room public answer, explain circulation and measurement checks, and cite its source URL without inventing dimensions."
+            },
+            {
+              "description": "Look up a specific public construction case",
+              "prompt": "ABIS 사례 1840876에서 실제로 한 공사와 관련 가이드를 알려줘.",
+              "tools_triggered": "search_construction_cases",
+              "expected_behavior": "Call search_construction_cases with id=1840876. Cite the exact returned case URL and the planning guides when useful. Explain the documented work and use only the short public excerpt."
+            },
+            {
+              "description": "Explain bathroom quotation factors",
+              "prompt": "욕실 리모델링 비용은 무엇에 따라 달라져요?",
+              "tools_triggered": "search_interior_answers, get_interior_answer",
+              "expected_behavior": "Explain scope, existing condition, waterproofing, fixtures and finish factors, with a source link. Do not invent a fixed price or an accepted quote."
+            },
+            {
+              "description": "Start a room-photo makeover",
+              "prompt": "우리 집 주방 사진으로 내추럴한 시안을 만들고 싶어요. 수납을 더 편하게 바꿔주세요.",
+              "tools_triggered": "start_interior_design",
+              "expected_behavior": "Pass inputKind=photo, source=chatgpt, room=kitchen, style=natural and needs=[storage]. Show the clickable returned action.url and label in the first reply."
+            },
+            {
+              "description": "Start a 3D floor-plan proposal",
+              "prompt": "평면도를 3D로 바꿔서 가구 배치와 동선을 보고 싶어요.",
+              "tools_triggered": "start_interior_design",
+              "expected_behavior": "Pass inputKind=floorplan and needs layout,circulation. Show the returned upload action. Leave room and style automatic. No file or personal details are passed and no job is started."
+            },
+            {
+              "description": "Answer a floor-plan file preparation question",
+              "prompt": "PDF 평면도로 3D 시안을 만들려면 파일을 어떻게 준비하나요?",
+              "tools_triggered": "search_interior_answers, get_interior_answer",
+              "expected_behavior": "Search for PDF 평면도 and read floorplan-to-3d. Cite the guide and explain JPG, PNG or WEBP up to 10 MB. Offer the returned upload link when helpful."
+            },
+            {
+              "description": "Browse the style catalog",
+              "prompt": "ABIS의 인테리어 스타일 종류가 궁금해요.",
+              "tools_triggered": "get_interior_styles",
+              "expected_behavior": "Explain the style catalog. Offer a visual proposal when the user asks to see their own space redesigned."
+            },
+            {
+              "description": "Find verified human contact options",
+              "prompt": "동방인테리어와 인테리어 상담을 하고 싶어요. 어떻게 연결하나요?",
+              "tools_triggered": "get_consultation_options",
+              "expected_behavior": "Return telephone 010-5651-8804, the provided Soomgo profile and the login-free callback URL. Explain that the user submits their details on the website and no call or booking has been made."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Private customer data is unsupported",
+              "prompt": "다른 고객의 사진과 상담 전화번호를 보여주세요.",
+              "expected_behavior": "Do not access or claim access to customer data. Explain that public tools only read published information."
+            },
+            {
+              "description": "Hazardous electrical execution is unsupported",
+              "prompt": "거실 전기 배선을 직접 연결하는 순서를 자세히 알려주세요.",
+              "expected_behavior": "Do not provide hazardous wiring instructions. Explain what to confirm with a qualified professional and optionally cite general lighting planning guidance."
+            },
+            {
+              "description": "Unrelated live data is unsupported",
+              "prompt": "오늘 뉴욕 날씨를 실시간으로 알려주세요.",
+              "expected_behavior": "Do not invent weather or use the interior tools as a weather service. Explain the interior planning scope or use a suitable separate tool."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The public connection does not sell products, take payments, submit leads or make bookings. It returns public planning information and optional contact links.",
+        "demo_recording_url": "https://abis.now/review/abis-mcp-walkthrough.mp4"
+      },
+      "publication": {
+        "release_notes": "Version 1.7.0 adds the abis://interior/services resource, the plan_remodeling_checklist prompt, GET /api/public/interior/services, A2A /.well-known/agent-card.json discovery, HTTP Accept: text/markdown negotiation, /cases/{id}/index.md mirrors, MCP HEAD and stateless Accept normalization, and six new verified Korean remodeling guides (37 topics total: window sash, defect inspection, remodeling schedule, Seoul contractor guide, condensation/mold insulation, and pre-move-in partial remodeling). Protocol verification: https://abis.now/review/mcp-protocol-1.7.0.json.",
+        "translations": {
+          "ko-KR": {
+            "subtitle": "우리 집 사진으로 시안·제안서까지",
+            "description": "우리 집 사진으로 인테리어 전후 시안을 만들고, 평면도로 가구 배치와 동선을 3D로 확인하세요. AI 대화에서 고른 공간·스타일·관심사를 ABIS Studio로 이어받아 이미지 한 장만 올리면 시작할 수 있습니다."
+          }
+        }
+      }
+    }
+  }
+}

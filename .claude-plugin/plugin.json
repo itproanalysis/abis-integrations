@@ -1,0 +1,16 @@
+{
+  "name": "abis-interior",
+  "version": "1.8.0",
+  "description": "ABIS Studio room photo makeovers, 3D floor-plan concepts, free remodeling planner, 10 Seoul/Gyeonggi/Incheon area guides, 44 sourced guides and 20 verified Dongbang Interior cases.",
+  "author": {
+    "name": "Dongbang Interior · ABIS",
+    "url": "https://abis.now"
+  },
+  "license": "MIT",
+  "mcpServers": "./.mcp.json",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://abis.now/integrations",
+  "supportUrl": "https://abis.now/consultation",
+  "privacyPolicyUrl": "https://abis.now/legal/privacy",
+  "termsOfServiceUrl": "https://abis.now/legal/terms"
+}

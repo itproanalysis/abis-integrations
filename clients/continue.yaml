@@ -1,0 +1,7 @@
+name: ABIS interior
+version: 1.8.0
+schema: v1
+mcpServers:
+  - name: abis
+    type: streamable-http
+    url: https://abis.now/api/mcp/public

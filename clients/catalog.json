@@ -1,0 +1,323 @@
+{
+  "bundleVersion": "1.8.0",
+  "mcpVersion": "1.8.0",
+  "checkedAt": "2026-11-22",
+  "endpoint": "https://abis.now/api/mcp/public",
+  "toolNames": [
+    "search_interior_answers",
+    "get_interior_answer",
+    "get_interior_styles",
+    "start_interior_design",
+    "search_construction_cases",
+    "get_consultation_options"
+  ],
+  "scope": "public-read-only-and-user-initiated-web-handoff",
+  "accountConnectionsVerified": false,
+  "clients": [
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "group": "editors",
+      "docs": "https://prod.cursor.com/docs/mcp/install-links",
+      "filename": "cursor.mcp.json",
+      "content": "{\n  \"mcpServers\": {\n    \"abis\": {\n      \"url\": \"https://abis.now/api/mcp/public\"\n    }\n  }\n}\n",
+      "steps": [
+        "간편 설치를 누르고 Cursor의 추가 화면에서 확인하세요.",
+        "또는 ~/.cursor/mcp.json의 mcpServers에 abis 항목을 합치세요."
+      ],
+      "installUrl": "cursor://anysphere.cursor-deeplink/mcp/install?name=abis&config=eyJ1cmwiOiJodHRwczovL2FiaXMubm93L2FwaS9tY3AvcHVibGljIn0%3D",
+      "downloadUrl": "https://abis.now/integrations/clients/cursor.mcp.json"
+    },
+    {
+      "id": "vscode",
+      "name": "VS Code · Copilot",
+      "group": "editors",
+      "docs": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration",
+      "filename": "vscode.mcp.json",
+      "content": "{\n  \"servers\": {\n    \"abis\": {\n      \"type\": \"http\",\n      \"url\": \"https://abis.now/api/mcp/public\"\n    }\n  }\n}\n",
+      "steps": [
+        "간편 설치를 누르고 VS Code의 MCP 추가 확인 화면에서 승인하세요.",
+        "또는 명령 팔레트에서 MCP: Open User Configuration을 열어 servers에 abis를 합치세요."
+      ],
+      "installUrl": "vscode:mcp/install?%7B%22name%22%3A%22abis%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fabis.now%2Fapi%2Fmcp%2Fpublic%22%7D",
+      "downloadUrl": "https://abis.now/integrations/clients/vscode.mcp.json"
+    },
+    {
+      "id": "zed",
+      "name": "Zed",
+      "group": "editors",
+      "docs": "https://zed.dev/docs/ai/mcp",
+      "filename": "zed.json",
+      "content": "{\n  \"context_servers\": {\n    \"abis\": {\n      \"url\": \"https://abis.now/api/mcp/public\"\n    }\n  }\n}\n",
+      "steps": [
+        "Zed 설정 파일(~/.config/zed/settings.json)의 context_servers에 abis를 합치세요.",
+        "또는 Settings → AI → MCP Servers에서 Add Remote Server로 공통 MCP 주소를 입력하세요."
+      ],
+      "downloadUrl": "https://abis.now/integrations/clients/zed.json"
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "group": "editors",
+      "docs": "https://docs.cline.bot/mcp/mcp-overview",
+      "filename": "cline.mcp.json",
+      "content": "{\n  \"mcpServers\": {\n    \"abis\": {\n      \"type\": \"streamableHttp\",\n      \"url\": \"https://abis.now/api/mcp/public\",\n      \"disabled\": false,\n      \"autoApprove\": []\n    }\n  }\n}\n",
+      "steps": [
+        "MCP Servers → Configure에서 설정 파일을 여세요.",
+        "mcpServers의 abis를 합치세요. Streamable HTTP를 사용합니다."
+      ],
+      "downloadUrl": "https://abis.now/integrations/clients/cline.mcp.json"
+    },
+    {
+      "id": "roo",
+      "name": "Roo Code",
+      "group": "editors",
+      "docs": "https://roocodeinc.github.io/Roo-Code/features/mcp/using-mcp-in-roo/",
+      "filename": "roo.mcp.json",
+      "content": "{\n  \"mcpServers\": {\n    \"abis\": {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://abis.now/api/mcp/public\",\n      \"disabled\": false\n    }\n  }\n}\n",
+      "steps": [
+        "MCP → Edit Global MCP를 여세요.",
+        "mcpServers에 abis를 합치세요. 자동 승인 설정은 바꾸지 않습니다."
+      ],
+      "downloadUrl": "https://abis.now/integrations/clients/roo.mcp.json"
+    },
+    {
+      "id": "continue",
+      "name": "Continue",
+      "group": "editors",
+      "docs": "https://docs.continue.dev/customize/deep-dives/mcp",
+      "filename": "continue.yaml",
+      "content": "name: ABIS interior\nversion: 1.8.0\nschema: v1\nmcpServers:\n  - name: abis\n    type: streamable-http\n    url: https://abis.now/api/mcp/public\n",
+      "steps": [
+        "프로젝트의 .continue/mcpServers/abis.yaml로 저장하세요.",
+        "Continue Agent 모드에서 abis 도구를 활성화하세요."
+      ],
+      "downloadUrl": "https://abis.now/integrations/clients/continue.yaml"
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro",
+      "group": "editors",
+      "docs": "https://kiro.dev/docs/mcp/configuration/",
+      "filename": "kiro.mcp.json",
+      "content": "{\n  \"mcpServers\": {\n    \"abis\": {\n      \"url\": \"https://abis.now/api/mcp/public\"\n    }\n  }\n}\n",
+      "steps": [
+        "~/.kiro/settings/mcp.json의 mcpServers에 abis를 합치세요.",
+        "설치 버전의 MCP 설정에서 연결 상태를 확인하세요."
+      ],
+      "downloadUrl": "https://abis.now/integrations/clients/kiro.mcp.json"
+    },
+    {
+      "id": "antigravity",
+      "name": "Google Antigravity",
+      "group": "editors",
+      "docs": "https://antigravity.google/docs/mcp",
+      "filename": "antigravity.mcp.json",
+      "content": "{\n  \"mcpServers\": {\n    \"abis\": {\n      \"serverUrl\": \"https://abis.now/api/mcp/public\"\n    }\n  }\n}\n",
+      "steps": [
+        "MCP Servers → Manage MCP Servers → View raw config를 여세요.",
+        "mcpServers에 abis를 합치세요. 현재 문서의 전역 경로는 ~/.gemini/config/mcp_config.json입니다."
+      ],
+      "downloadUrl": "https://abis.now/integrations/clients/antigravity.mcp.json"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode V2",
+      "group": "editors",
+      "docs": "https://opencode.ai/v2/docs/mcp-servers",
+      "filename": "opencode-v2.json",
+      "content": "{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"servers\": {\n      \"abis\": {\n        \"type\": \"remote\",\n        \"url\": \"https://abis.now/api/mcp/public\"\n      }\n    }\n  }\n}\n",
+      "steps": [
+        "OpenCode V2의 opencode.json에서 mcp.servers에 abis를 합치세요.",
+        "V1은 별도 opencode-v1.json을 사용하세요. 두 버전의 구조가 다릅니다."
+      ],
+      "downloadUrl": "https://abis.now/integrations/clients/opencode-v2.json"
+    },
+    {
+      "id": "lmstudio",
+      "name": "LM Studio",
+      "group": "chat",
+      "docs": "https://lmstudio.ai/docs/app/mcp/deeplink",
+      "filename": "lmstudio.mcp.json",
+      "content": "{\n  \"mcpServers\": {\n    \"abis\": {\n      \"url\": \"https://abis.now/api/mcp/public\"\n    }\n  }\n}\n",
+      "installUrl": "lmstudio://add_mcp?name=abis&config=eyJ1cmwiOiJodHRwczovL2FiaXMubm93L2FwaS9tY3AvcHVibGljIn0%3D",
+      "steps": [
+        "간편 설치를 누르고 LM Studio에서 추가를 확인하세요.",
+        "도구 호출을 지원하는 모델과 함께 사용하세요."
+      ],
+      "prerequisite": "MCP 호스트 지원 버전과 도구 호출 가능한 모델",
+      "downloadUrl": "https://abis.now/integrations/clients/lmstudio.mcp.json"
+    },
+    {
+      "id": "cherry",
+      "name": "Cherry Studio",
+      "group": "chat",
+      "docs": "https://docs.cherryai.com.cn/advanced-basic/extensions/mcp",
+      "filename": "cherry.mcp.json",
+      "content": "{\n  \"mcpServers\": {\n    \"abis\": {\n      \"type\": \"streamableHttp\",\n      \"url\": \"https://abis.now/api/mcp/public\"\n    }\n  }\n}\n",
+      "steps": [
+        "설정 → MCP → 서버 추가에서 JSON을 가져오세요.",
+        "연결 방식을 Streamable HTTP로 확인하고 사용할 Agent에 abis를 연결하세요."
+      ],
+      "downloadUrl": "https://abis.now/integrations/clients/cherry.mcp.json"
+    },
+    {
+      "id": "librechat",
+      "name": "LibreChat",
+      "group": "chat",
+      "docs": "https://www.librechat.ai/docs/configuration/librechat_yaml/object_structure/mcp_servers",
+      "filename": "librechat.yaml",
+      "content": "mcpServers:\n  abis:\n    type: streamable-http\n    url: https://abis.now/api/mcp/public\n",
+      "steps": [
+        "관리하는 librechat.yaml의 mcpServers에 abis를 합치세요.",
+        "설정을 반영한 뒤 대화의 도구 메뉴나 Agent에서 abis를 선택하세요."
+      ],
+      "prerequisite": "LibreChat 인스턴스 설정 권한",
+      "downloadUrl": "https://abis.now/integrations/clients/librechat.yaml"
+    },
+    {
+      "id": "anythingllm",
+      "name": "AnythingLLM",
+      "group": "chat",
+      "docs": "https://docs.anythingllm.com/mcp-compatibility/overview",
+      "filename": "anythingllm.mcp.json",
+      "steps": [
+        "Agent Skills의 MCP 설정에서 설정 파일을 여세요.",
+        "mcpServers에 abis를 합치세요. AnythingLLM의 Streamable HTTP 형식은 type: streamable입니다."
+      ],
+      "content": "{\n  \"mcpServers\": {\n    \"abis\": {\n      \"type\": \"streamable\",\n      \"url\": \"https://abis.now/api/mcp/public\"\n    }\n  }\n}\n",
+      "downloadUrl": "https://abis.now/integrations/clients/anythingllm.mcp.json"
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral Le Chat",
+      "group": "chat",
+      "docs": "https://docs.mistral.ai/studio/connectors/overview",
+      "filename": "mistral-guide.md",
+      "steps": [
+        "Le Chat 또는 Mistral Studio의 Connectors에서 Custom MCP Connector를 추가하세요.",
+        "URL은 https://abis.now/api/mcp/public, 인증은 None(공개 읽기 전용)으로 선택하세요.",
+        "공개 도구 6개를 활성화하고 대화에서 ABIS 도구 사용을 허용하세요."
+      ],
+      "content": "# Mistral Le Chat — ABIS\n\n1. Le Chat 또는 Mistral Studio의 Connectors에서 Custom MCP Connector를 추가하세요.\n2. URL은 https://abis.now/api/mcp/public, 인증은 None(공개 읽기 전용)으로 선택하세요.\n3. 공개 도구 6개를 활성화하고 대화에서 ABIS 도구 사용을 허용하세요.\n\nMCP: https://abis.now/api/mcp/public\nOpenAPI: https://abis.now/integrations/openapi.json\n\n공개 자료 전용 도구 6개. ABIS 키나 로그인이 필요하지 않습니다. 사진은 https://abis.now/studio 에서 사용자가 직접 선택합니다.\n",
+      "prerequisite": "Custom MCP Connector를 지원하는 Mistral 계정·워크스페이스",
+      "downloadUrl": "https://abis.now/integrations/clients/mistral-guide.md"
+    },
+    {
+      "id": "claude-desktop",
+      "name": "Claude Desktop · stdio 호환",
+      "group": "chat",
+      "docs": "https://github.com/punkpeye/mcp-remote",
+      "filename": "stdio.mcp.json",
+      "content": "{\n  \"mcpServers\": {\n    \"abis\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"mcp-remote@0.15.2\",\n        \"https://abis.now/api/mcp/public\",\n        \"--transport\",\n        \"http-only\"\n      ]\n    }\n  }\n}\n",
+      "steps": [
+        "원격 서버 직접 연결을 지원하면 공통 MCP 주소를 먼저 사용하세요.",
+        "stdio만 지원하는 버전은 Developer → Edit Config에 이 설정을 합친 뒤 앱을 다시 여세요.",
+        "Windows에서 npx를 찾지 못하면 command를 설치된 npx.cmd의 절대 경로로 지정하세요."
+      ],
+      "prerequisite": "Node.js와 npx. 고정 버전 mcp-remote가 로컬 프로세스로 실행됩니다.",
+      "downloadUrl": "https://abis.now/integrations/clients/stdio.mcp.json"
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "group": "cli",
+      "docs": "https://learn.chatgpt.com/docs/extend/mcp",
+      "filename": "codex.toml",
+      "content": "[mcp_servers.abis]\nurl = \"https://abis.now/api/mcp/public\"\n",
+      "command": "codex mcp add abis --url https://abis.now/api/mcp/public",
+      "steps": [
+        "연결 명령을 실행하거나 ~/.codex/config.toml에 abis 항목을 합치세요.",
+        "새 세션 또는 MCP 설정의 다시 시작 후 공개 도구를 확인하세요."
+      ],
+      "downloadUrl": "https://abis.now/integrations/clients/codex.toml"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "group": "cli",
+      "docs": "https://code.claude.com/docs/en/mcp",
+      "filename": "claude-code.mcp.json",
+      "content": "{\n  \"mcpServers\": {\n    \"abis\": {\n      \"type\": \"http\",\n      \"url\": \"https://abis.now/api/mcp/public\"\n    }\n  }\n}\n",
+      "command": "claude mcp add --transport http --scope user abis https://abis.now/api/mcp/public",
+      "steps": [
+        "연결 명령을 실행하거나 프로젝트 .mcp.json에 abis를 합치세요.",
+        "MCP 메뉴에서 연결 상태를 확인하세요."
+      ],
+      "downloadUrl": "https://abis.now/integrations/clients/claude-code.mcp.json"
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "group": "cli",
+      "docs": "https://geminicli.com/docs/tools/mcp-server/",
+      "filename": "gemini-cli.settings.json",
+      "content": "{\n  \"mcpServers\": {\n    \"abis\": {\n      \"httpUrl\": \"https://abis.now/api/mcp/public\",\n      \"timeout\": 30000\n    }\n  }\n}\n",
+      "command": "gemini mcp add --scope user --transport http abis https://abis.now/api/mcp/public",
+      "steps": [
+        "연결 명령을 실행하거나 ~/.gemini/settings.json의 mcpServers에 abis를 합치세요.",
+        "Gemini 앱 계정 연결과 CLI 설정은 별도입니다."
+      ],
+      "downloadUrl": "https://abis.now/integrations/clients/gemini-cli.settings.json"
+    },
+    {
+      "id": "goose",
+      "name": "Goose",
+      "group": "cli",
+      "docs": "https://goose-docs.ai/docs/getting-started/using-extensions/",
+      "filename": "goose.yaml",
+      "content": "extensions:\n  abis:\n    name: ABIS\n    type: streamable_http\n    uri: https://abis.now/api/mcp/public\n    enabled: true\n    timeout: 30\n",
+      "installUrl": "goose://extension?url=https%3A%2F%2Fabis.now%2Fapi%2Fmcp%2Fpublic&type=streamable_http&id=abis&name=ABIS&description=Dongbang+Interior+public+guidance%2C+verified+cases+and+Studio+handoff",
+      "steps": [
+        "간편 설치를 누르거나 goose configure → Add Extension → Remote (Streamable HTTP)를 선택하세요.",
+        "또는 ~/.config/goose/config.yaml의 extensions에 abis 항목을 합치세요."
+      ],
+      "downloadUrl": "https://abis.now/integrations/clients/goose.yaml"
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "group": "automation",
+      "docs": "https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp/",
+      "filename": "n8n-guide.md",
+      "steps": [
+        "AI Agent에 MCP Client Tool을 연결하고 Streamable HTTP를 선택하세요.",
+        "주소는 https://abis.now/api/mcp/public, 인증은 None, 도구는 공개 6개입니다.",
+        "간단히 시험하려면 함께 제공하는 n8n-workflow.json을 가져와 수동 실행하세요. 공개 컨설팅 준비 링크만 조회합니다."
+      ],
+      "content": "# n8n — ABIS\n\n1. AI Agent에 MCP Client Tool을 연결하고 Streamable HTTP를 선택하세요.\n2. 주소는 https://abis.now/api/mcp/public, 인증은 None, 도구는 공개 6개입니다.\n3. 간단히 시험하려면 함께 제공하는 n8n-workflow.json을 가져와 수동 실행하세요. 공개 컨설팅 준비 링크만 조회합니다.\n\nMCP: https://abis.now/api/mcp/public\nOpenAPI: https://abis.now/integrations/openapi.json\n\n공개 자료 전용 도구 6개. ABIS 키나 로그인이 필요하지 않습니다. 사진은 https://abis.now/studio 에서 사용자가 직접 선택합니다.\n",
+      "prerequisite": "Streamable HTTP를 지원하는 n8n 버전·워크스페이스 권한. AI Agent 사용 시 별도 모델 설정",
+      "downloadUrl": "https://abis.now/integrations/clients/n8n-guide.md"
+    },
+    {
+      "id": "dify",
+      "name": "Dify",
+      "group": "automation",
+      "docs": "https://docs.dify.ai/en/cloud/use-dify/workspace/tools",
+      "filename": "dify-guide.md",
+      "steps": [
+        "Integrations → Tools → MCP에서 서버를 추가하세요.",
+        "URL은 https://abis.now/api/mcp/public, 식별자는 abis로 정하세요. ABIS 인증은 필요하지 않습니다.",
+        "도구 6개를 가져와 Agent에 추가하세요. Swagger API에는 함께 제공한 OpenAPI 주소를 가져올 수도 있습니다."
+      ],
+      "content": "# Dify — ABIS\n\n1. Integrations → Tools → MCP에서 서버를 추가하세요.\n2. URL은 https://abis.now/api/mcp/public, 식별자는 abis로 정하세요. ABIS 인증은 필요하지 않습니다.\n3. 도구 6개를 가져와 Agent에 추가하세요. Swagger API에는 함께 제공한 OpenAPI 주소를 가져올 수도 있습니다.\n\nMCP: https://abis.now/api/mcp/public\nOpenAPI: https://abis.now/integrations/openapi.json\n\n공개 자료 전용 도구 6개. ABIS 키나 로그인이 필요하지 않습니다. 사진은 https://abis.now/studio 에서 사용자가 직접 선택합니다.\n",
+      "prerequisite": "Dify 워크스페이스 도구 관리 권한",
+      "downloadUrl": "https://abis.now/integrations/clients/dify-guide.md"
+    },
+    {
+      "id": "openwebui",
+      "name": "Open WebUI",
+      "group": "automation",
+      "docs": "https://docs.openwebui.com/features/extensibility/mcp/",
+      "filename": "openwebui-guide.md",
+      "steps": [
+        "관리자 설정 → Integrations → External Tool Servers에서 연결을 추가하세요.",
+        "Type은 MCP (Streamable HTTP), URL은 https://abis.now/api/mcp/public, ABIS 인증은 없음으로 선택하세요.",
+        "Verify에서 도구를 확인하고 사용할 사용자·그룹에 허용하세요. OpenAPI로 연결할 때는 MCP JSON 대신 OpenAPI 주소를 사용하세요."
+      ],
+      "content": "# Open WebUI — ABIS\n\n1. 관리자 설정 → Integrations → External Tool Servers에서 연결을 추가하세요.\n2. Type은 MCP (Streamable HTTP), URL은 https://abis.now/api/mcp/public, ABIS 인증은 없음으로 선택하세요.\n3. Verify에서 도구를 확인하고 사용할 사용자·그룹에 허용하세요. OpenAPI로 연결할 때는 MCP JSON 대신 OpenAPI 주소를 사용하세요.\n\nMCP: https://abis.now/api/mcp/public\nOpenAPI: https://abis.now/integrations/openapi.json\n\n공개 자료 전용 도구 6개. ABIS 키나 로그인이 필요하지 않습니다. 사진은 https://abis.now/studio 에서 사용자가 직접 선택합니다.\n",
+      "prerequisite": "v0.6.31 이상 및 인스턴스 관리자 권한",
+      "downloadUrl": "https://abis.now/integrations/clients/openwebui-guide.md"
+    }
+  ]
+}

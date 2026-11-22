@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "abis": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.15.2",
+        "https://abis.now/api/mcp/public",
+        "--transport",
+        "http-only"
+      ]
+    }
+  }
+}

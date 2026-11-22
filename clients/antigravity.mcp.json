@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "abis": {
+      "serverUrl": "https://abis.now/api/mcp/public"
+    }
+  }
+}

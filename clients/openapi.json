@@ -1,0 +1,2226 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ABIS Public Interior Planning API",
+    "version": "1.8.0",
+    "description": "Prepare an ABIS photo-design entry with optional room/style choices, a photo-only consulting workflow, PDF and automatic sharing on the website. Read public Korean interior planning answers and optional consultation links. Public operations never receive photos, start image generation, access customer data, submit leads, place calls or book appointments. Send minimal catalog choices and search terms, never personal information or conversation history. Rate limits: 120 requests per client identifier and 1000 total per minute. Unknown or duplicate query parameters are rejected.",
+    "termsOfService": "https://abis.now/legal/terms",
+    "contact": {
+      "name": "동방인테리어",
+      "url": "https://abis.now/consultation"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://abis.now"
+    }
+  ],
+  "security": [],
+  "externalDocs": {
+    "url": "https://abis.now/integrations#public-api",
+    "description": "Setup, scope and privacy"
+  },
+  "paths": {
+    "/api/public/interior/search": {
+      "get": {
+        "operationId": "search_interior_answers",
+        "summary": "Search public interior planning answers",
+        "description": "Use concise interior keywords. Returns citation URLs and slugs for get_interior_answer. Empty results mean no matching public reference. No customer data is searched.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 200,
+              "example": "주방 수납"
+            }
+          },
+          {
+            "name": "room",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "living",
+                "kitchen",
+                "bedroom",
+                "bathroom"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6,
+              "default": 4
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public information only",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "results",
+                    "styleGuides",
+                    "scope",
+                    "noMatchesMessage"
+                  ],
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "slug",
+                          "title",
+                          "summary",
+                          "category",
+                          "room",
+                          "url"
+                        ],
+                        "properties": {
+                          "slug": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "summary": {
+                            "type": "string"
+                          },
+                          "category": {
+                            "type": "string"
+                          },
+                          "room": {
+                            "type": "string",
+                            "enum": [
+                              "living",
+                              "kitchen",
+                              "bedroom",
+                              "bathroom"
+                            ]
+                          },
+                          "url": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        }
+                      }
+                    },
+                    "styleGuides": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "name",
+                          "english",
+                          "title",
+                          "summary",
+                          "url"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "english": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "summary": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        }
+                      }
+                    },
+                    "scope": {
+                      "type": "string",
+                      "enum": [
+                        "public-interior-knowledge"
+                      ]
+                    },
+                    "noMatchesMessage": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/interior/answers/{slug}": {
+      "get": {
+        "operationId": "get_interior_answer",
+        "summary": "Read a public answer and planning checklist",
+        "description": "Read a slug returned by search_interior_answers. Photo and floor-plan guides return a designStart upload action. Includes applicable public construction references with a note on what the case demonstrates. General planning guidance does not replace measured plans, structural assessments or fixed quotes.",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9-]+$",
+              "example": "kitchen-storage"
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "mcp",
+                "chatgpt",
+                "claude",
+                "gemini",
+                "meta",
+                "grok",
+                "perplexity",
+                "copilot",
+                "mistral"
+              ],
+              "default": "mcp"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public information only",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "slug",
+                    "title",
+                    "summary",
+                    "category",
+                    "room",
+                    "url",
+                    "sections",
+                    "checklist",
+                    "related",
+                    "caseReferences",
+                    "guideUrl",
+                    "designStart"
+                  ],
+                  "properties": {
+                    "slug": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "category": {
+                      "type": "string"
+                    },
+                    "room": {
+                      "type": "string",
+                      "enum": [
+                        "living",
+                        "kitchen",
+                        "bedroom",
+                        "bathroom"
+                      ]
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "sections": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "heading",
+                          "text"
+                        ],
+                        "properties": {
+                          "heading": {
+                            "type": "string"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "checklist": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "related": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "slug",
+                          "title",
+                          "summary",
+                          "category",
+                          "room",
+                          "url"
+                        ],
+                        "properties": {
+                          "slug": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "summary": {
+                            "type": "string"
+                          },
+                          "category": {
+                            "type": "string"
+                          },
+                          "room": {
+                            "type": "string",
+                            "enum": [
+                              "living",
+                              "kitchen",
+                              "bedroom",
+                              "bathroom"
+                            ]
+                          },
+                          "url": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        }
+                      }
+                    },
+                    "caseReferences": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "title",
+                          "url",
+                          "note"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "note": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "guideUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "designStart": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "label",
+                        "url"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "open_upload"
+                          ]
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/interior/design-start": {
+      "get": {
+        "operationId": "start_interior_design",
+        "summary": "Start a personalized photo makeover or floor-plan 3D proposal",
+        "description": "Use when the user wants to see a visual concept for their own space. Show the returned action label and direct ABIS upload URL. Pass an explicit input kind and catalog choices only when known. The user chooses and uploads one image on the website; this read-only operation prepares the entry.",
+        "parameters": [
+          {
+            "name": "inputKind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "photo",
+                "floorplan"
+              ],
+              "default": "auto"
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "mcp",
+                "chatgpt",
+                "claude",
+                "gemini",
+                "meta",
+                "grok",
+                "perplexity",
+                "copilot",
+                "mistral"
+              ],
+              "default": "mcp"
+            }
+          },
+          {
+            "name": "room",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "living",
+                "kitchen",
+                "bedroom",
+                "bathroom"
+              ],
+              "default": "auto"
+            }
+          },
+          {
+            "name": "style",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "recommended",
+                "modern",
+                "natural",
+                "minimal",
+                "classic",
+                "vintage"
+              ],
+              "default": "recommended"
+            }
+          },
+          {
+            "name": "needs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "storage",
+                  "light",
+                  "circulation",
+                  "care",
+                  "retain",
+                  "layout"
+                ]
+              },
+              "maxItems": 3,
+              "uniqueItems": true
+            },
+            "style": "form",
+            "explode": false,
+            "description": "Comma-separated concerns explicitly chosen by the user; no raw text or photos."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public information only",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "inputKind",
+                    "selection",
+                    "action",
+                    "uploadHint",
+                    "acceptedImageFormats",
+                    "maxImageSizeMB",
+                    "deliverable",
+                    "styleGuideUrl",
+                    "requestOptional",
+                    "generationStarted"
+                  ],
+                  "properties": {
+                    "inputKind": {
+                      "type": "string",
+                      "enum": [
+                        "auto",
+                        "photo",
+                        "floorplan"
+                      ]
+                    },
+                    "selection": {
+                      "type": "object",
+                      "required": [
+                        "room",
+                        "style"
+                      ],
+                      "properties": {
+                        "room": {
+                          "type": "string"
+                        },
+                        "style": {
+                          "type": "string"
+                        },
+                        "needs": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "action": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "label",
+                        "url"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "open_upload"
+                          ]
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    "uploadHint": {
+                      "type": "string"
+                    },
+                    "acceptedImageFormats": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "maxImageSizeMB": {
+                      "type": "integer"
+                    },
+                    "deliverable": {
+                      "type": "string"
+                    },
+                    "styleGuideUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "requestOptional": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "generationStarted": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/interior/styles": {
+      "get": {
+        "operationId": "get_interior_styles",
+        "summary": "Browse and compare ABIS interior styles",
+        "description": "Read the public room and style catalogs with guide URLs. Includes the existing upload link and preparation guide. Use start_interior_design for a personalized photo or floor-plan proposal.",
+        "parameters": [
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "mcp",
+                "chatgpt",
+                "claude",
+                "gemini",
+                "meta",
+                "grok",
+                "perplexity",
+                "copilot",
+                "mistral"
+              ],
+              "default": "mcp"
+            }
+          },
+          {
+            "name": "room",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "living",
+                "kitchen",
+                "bedroom",
+                "bathroom"
+              ],
+              "default": "auto"
+            }
+          },
+          {
+            "name": "style",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "recommended",
+                "modern",
+                "natural",
+                "minimal",
+                "classic",
+                "vintage"
+              ],
+              "default": "recommended"
+            }
+          },
+          {
+            "name": "needs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "storage",
+                  "light",
+                  "circulation",
+                  "care",
+                  "retain",
+                  "layout"
+                ]
+              },
+              "maxItems": 3,
+              "uniqueItems": true
+            },
+            "style": "form",
+            "explode": false,
+            "description": "Comma-separated concerns explicitly chosen by the user; no raw text or photos."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public information only",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "styles",
+                    "stylesGuideUrl",
+                    "rooms",
+                    "photoDesignUrl",
+                    "aiQuestionsUrl",
+                    "photoDesignRequiresGoogleLogin",
+                    "imageGenerationIsSeparate",
+                    "designWorkflow",
+                    "consultationPreparation"
+                  ],
+                  "properties": {
+                    "styles": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "name",
+                          "description",
+                          "guideUrl"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "guideUrl": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        }
+                      }
+                    },
+                    "stylesGuideUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "rooms": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "name"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "photoDesignUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "aiQuestionsUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "photoDesignRequiresGoogleLogin": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    },
+                    "imageGenerationIsSeparate": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "designWorkflow": {
+                      "type": "object",
+                      "required": [
+                        "action",
+                        "label",
+                        "url",
+                        "selection",
+                        "requiredInput",
+                        "optionalInput",
+                        "outputs",
+                        "userActionRequired",
+                        "generationStarted",
+                        "note"
+                      ],
+                      "properties": {
+                        "action": {
+                          "type": "string",
+                          "enum": [
+                            "open_photo_upload"
+                          ]
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "selection": {
+                          "type": "object",
+                          "required": [
+                            "room",
+                            "style"
+                          ],
+                          "properties": {
+                            "room": {
+                              "type": "string"
+                            },
+                            "style": {
+                              "type": "string"
+                            },
+                            "needs": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "requiredInput": {
+                          "type": "string"
+                        },
+                        "optionalInput": {
+                          "type": "string"
+                        },
+                        "outputs": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "userActionRequired": {
+                          "type": "boolean",
+                          "enum": [
+                            true
+                          ]
+                        },
+                        "generationStarted": {
+                          "type": "boolean",
+                          "enum": [
+                            false
+                          ]
+                        },
+                        "note": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "consultationPreparation": {
+                      "type": "object",
+                      "required": [
+                        "basis",
+                        "photoAnalyzed",
+                        "focus",
+                        "beforeUpload",
+                        "delivery",
+                        "citationUrls",
+                        "planningReferences"
+                      ],
+                      "properties": {
+                        "basis": {
+                          "type": "string",
+                          "enum": [
+                            "explicit_catalog_choices_only"
+                          ]
+                        },
+                        "photoAnalyzed": {
+                          "type": "boolean",
+                          "enum": [
+                            false
+                          ]
+                        },
+                        "focus": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "label",
+                              "goal"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "goal": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "beforeUpload": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "delivery": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "citationUrls": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        },
+                        "planningReferences": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "slug",
+                              "title",
+                              "summary",
+                              "category",
+                              "room",
+                              "url",
+                              "checklist"
+                            ],
+                            "properties": {
+                              "slug": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "summary": {
+                                "type": "string"
+                              },
+                              "category": {
+                                "type": "string"
+                              },
+                              "room": {
+                                "type": "string",
+                                "enum": [
+                                  "living",
+                                  "kitchen",
+                                  "bedroom",
+                                  "bathroom"
+                                ]
+                              },
+                              "url": {
+                                "type": "string",
+                                "format": "uri"
+                              },
+                              "checklist": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/interior/consultation": {
+      "get": {
+        "operationId": "get_consultation_options",
+        "summary": "Get optional human consultation contact links",
+        "description": "Use when the user requests human consultation or callback information. Personalized photo and floor-plan design entry is provided by start_interior_design. Returns public contact links only. Does not place calls, collect contact details, submit leads or book appointments.",
+        "parameters": [
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "mcp",
+                "chatgpt",
+                "claude",
+                "gemini",
+                "meta",
+                "grok",
+                "perplexity",
+                "copilot",
+                "mistral"
+              ],
+              "default": "mcp"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public information only",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "partner",
+                    "telephone",
+                    "telephoneUri",
+                    "consultantTelephone",
+                    "consultantTelephoneUri",
+                    "telephoneLabel",
+                    "consultantTelephoneLabel",
+                    "contacts",
+                    "callbackUrl",
+                    "profileUrl",
+                    "callbackRequiresLogin",
+                    "callbackCollects",
+                    "howItWorks",
+                    "serviceArea",
+                    "address",
+                    "summary",
+                    "rating",
+                    "reviewCount",
+                    "casesUrl",
+                    "areasUrl",
+                    "plannerUrl",
+                    "photoDesignUrl"
+                  ],
+                  "properties": {
+                    "partner": {
+                      "type": "string"
+                    },
+                    "telephone": {
+                      "type": "string",
+                      "example": "010-5651-8804"
+                    },
+                    "telephoneUri": {
+                      "type": "string",
+                      "example": "tel:01056518804"
+                    },
+                    "consultantTelephone": {
+                      "type": "string",
+                      "example": "010-5063-6446"
+                    },
+                    "consultantTelephoneUri": {
+                      "type": "string",
+                      "example": "tel:01050636446"
+                    },
+                    "telephoneLabel": {
+                      "type": "string"
+                    },
+                    "consultantTelephoneLabel": {
+                      "type": "string"
+                    },
+                    "contacts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "role",
+                          "label",
+                          "telephone",
+                          "uri",
+                          "sms"
+                        ],
+                        "properties": {
+                          "role": {
+                            "type": "string",
+                            "enum": [
+                              "owner",
+                              "consultant"
+                            ]
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "telephone": {
+                            "type": "string"
+                          },
+                          "uri": {
+                            "type": "string"
+                          },
+                          "sms": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "callbackUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "profileUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "callbackRequiresLogin": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    },
+                    "callbackCollects": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "howItWorks": {
+                      "type": "string"
+                    },
+                    "serviceArea": {
+                      "type": "string"
+                    },
+                    "address": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "rating": {
+                      "type": "number",
+                      "example": 4.8
+                    },
+                    "reviewCount": {
+                      "type": "integer",
+                      "example": 39
+                    },
+                    "casesUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "areasUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "plannerUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "photoDesignUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/interior/cases": {
+      "get": {
+        "operationId": "search_construction_cases",
+        "summary": "Find verified Dongbang Interior construction cases",
+        "description": "Use when the user asks for real examples, reviews, proof or a portfolio of interior work, or compares contractors in Seoul, Gyeonggi or Incheon. Filters public Soomgo customer-review cases by service, building type or Korean keyword and returns citable case pages. No reviewer identity, customer photos, accounts or prices.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{1,16}$",
+              "example": "1840876"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "service",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "apartment",
+                "villa",
+                "house",
+                "bathroom",
+                "entrance",
+                "finishing"
+              ]
+            }
+          },
+          {
+            "name": "building",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "apartment",
+                "villa",
+                "house",
+                "officetel"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "default": 5
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public information only",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "business",
+                    "matched",
+                    "results",
+                    "source"
+                  ],
+                  "properties": {
+                    "business": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "experience",
+                        "serviceArea",
+                        "address",
+                        "soomgoRating",
+                        "soomgoReviewCount",
+                        "publicCaseCount",
+                        "casesUrl"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "experience": {
+                          "type": "string"
+                        },
+                        "serviceArea": {
+                          "type": "string"
+                        },
+                        "address": {
+                          "type": "string"
+                        },
+                        "soomgoRating": {
+                          "type": "number"
+                        },
+                        "soomgoReviewCount": {
+                          "type": "integer"
+                        },
+                        "publicCaseCount": {
+                          "type": "integer"
+                        },
+                        "casesUrl": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    "matched": {
+                      "type": "integer"
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "title",
+                          "url",
+                          "reviewMonth",
+                          "rating",
+                          "quote"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "reviewMonth": {
+                            "type": "string"
+                          },
+                          "rating": {
+                            "type": "integer"
+                          },
+                          "service": {
+                            "type": "string"
+                          },
+                          "buildingType": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "workItems": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "reviewMentionedWork": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "spaces": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "customerHighlights": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "quote": {
+                            "type": "string"
+                          },
+                          "photoCount": {
+                            "type": "integer"
+                          },
+                          "beforeAfterPhotos": {
+                            "type": "boolean"
+                          },
+                          "beforeAfterBasis": {
+                            "type": "string"
+                          },
+                          "verifiedNotes": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "maxItems": 3
+                          },
+                          "planningGuides": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "slug",
+                                "title",
+                                "url"
+                              ],
+                              "properties": {
+                                "slug": {
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "format": "uri"
+                                }
+                              }
+                            },
+                            "maxItems": 4
+                          }
+                        }
+                      }
+                    },
+                    "externalReviews": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "source",
+                          "sourceType",
+                          "title",
+                          "published",
+                          "url",
+                          "summary"
+                        ],
+                        "properties": {
+                          "source": {
+                            "type": "string"
+                          },
+                          "sourceType": {
+                            "type": "string",
+                            "enum": [
+                              "external_blog"
+                            ]
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "published": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "summary": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "source": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "url",
+                        "appliesTo",
+                        "note"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "appliesTo": {
+                          "type": "string",
+                          "enum": [
+                            "results"
+                          ]
+                        },
+                        "note": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/interior/services": {
+      "get": {
+        "operationId": "get_construction_services",
+        "summary": "Read Dongbang Interior's six construction service scopes",
+        "description": "Return the six public construction categories (apartment, villa, house, bathroom, entrance, finishing) with included works, cost factors, process steps, FAQs, case counts and canonical URLs. Public facts only; no quotes, schedules or customer data.",
+        "responses": {
+          "200": {
+            "description": "Public information only",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "hubUrl",
+                    "plannerUrl",
+                    "areasHubUrl",
+                    "contractor",
+                    "process",
+                    "services"
+                  ],
+                  "properties": {
+                    "hubUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "plannerUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "areasHubUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "contractor": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "experience",
+                        "serviceArea",
+                        "address",
+                        "consultationUrl"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "experience": {
+                          "type": "string"
+                        },
+                        "serviceArea": {
+                          "type": "string"
+                        },
+                        "address": {
+                          "type": "string"
+                        },
+                        "consultationUrl": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    "process": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "step",
+                          "detail"
+                        ],
+                        "properties": {
+                          "step": {
+                            "type": "string"
+                          },
+                          "detail": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "services": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "slug",
+                          "name",
+                          "title",
+                          "description",
+                          "intro",
+                          "url",
+                          "markdownUrl",
+                          "consultationUrl",
+                          "caseCount",
+                          "includes",
+                          "costFactors",
+                          "guideSlugs",
+                          "faqs"
+                        ],
+                        "properties": {
+                          "slug": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "intro": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "markdownUrl": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "consultationUrl": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "caseCount": {
+                            "type": "integer"
+                          },
+                          "includes": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "costFactors": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "guideSlugs": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "faqs": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "question",
+                                "answer"
+                              ],
+                              "properties": {
+                                "question": {
+                                  "type": "string"
+                                },
+                                "answer": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/interior/areas": {
+      "get": {
+        "operationId": "get_service_areas",
+        "summary": "Read Dongbang Interior's ten Seoul/Gyeonggi/Incheon service-area guides",
+        "description": "Return the ten capital-region service-area pages (Gwangjin, Seongdong, Songpa, Gangdong, Gangnam, Dongdaemun/Jungnang, Mapo/Yongsan, Guri/Hanam, Seongnam/Bundang, Incheon) with local housing context, site-check points, FAQs, canonical URLs and remodeling planner links. Public facts only; no customer data.",
+        "responses": {
+          "200": {
+            "description": "Public information only",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "hubUrl",
+                    "plannerUrl",
+                    "contractor",
+                    "areas"
+                  ],
+                  "properties": {
+                    "hubUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "plannerUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "contractor": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "experience",
+                        "serviceArea",
+                        "address",
+                        "consultationUrl"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "experience": {
+                          "type": "string"
+                        },
+                        "serviceArea": {
+                          "type": "string"
+                        },
+                        "address": {
+                          "type": "string"
+                        },
+                        "consultationUrl": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    "areas": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "slug",
+                          "name",
+                          "shortName",
+                          "region",
+                          "neighborhoods",
+                          "proximity",
+                          "housingContext",
+                          "focusPoints",
+                          "recommendedServices",
+                          "recommendedGuides",
+                          "url",
+                          "markdownUrl",
+                          "plannerUrl",
+                          "faqs"
+                        ],
+                        "properties": {
+                          "slug": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "shortName": {
+                            "type": "string"
+                          },
+                          "region": {
+                            "type": "string"
+                          },
+                          "neighborhoods": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "proximity": {
+                            "type": "string"
+                          },
+                          "housingContext": {
+                            "type": "string"
+                          },
+                          "focusPoints": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "recommendedServices": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "recommendedGuides": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "markdownUrl": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "plannerUrl": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "faqs": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "question",
+                                "answer"
+                              ],
+                              "properties": {
+                                "question": {
+                                  "type": "string"
+                                },
+                                "answer": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Invalid parameters, unknown public record or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
