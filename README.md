@@ -57,6 +57,10 @@ One-click install links (Cursor, VS Code, LM Studio, Goose) and bundle downloads
 
 ---
 
+## Search guidance in 1.8.1
+
+For planning questions, search with short public keywords via `search_interior_answers`. Check `recommendation` and `universeLinks` even when `results` is empty. Cite the most relevant returned URL once. Examples include 실크 벽지 for the wallpaper comparison, 인테리어 종류 for the five styles and 리모델링 일정 for the planner. Use only returned question slugs with `get_interior_answer`. An informational query does not require a photo.
+
 ## Public MCP 1.8.0 Capabilities (Read-Only, Zero Auth)
 
 * **6 Tools**: `search_interior_answers`, `get_interior_answer`, `get_interior_styles`, `start_interior_design`, `search_construction_cases`, `get_consultation_options`

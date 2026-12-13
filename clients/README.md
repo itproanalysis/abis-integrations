@@ -1,6 +1,6 @@
-# ABIS connector bundle 1.8.0
+# ABIS connector bundle 1.8.1
 
-MCP 1.8.0 · 22 client profiles · checked 2026-11-22
+MCP 1.8.1 · 22 client profiles · checked 2026-12-12
 
 Public MCP: https://abis.now/api/mcp/public
 
@@ -231,7 +231,7 @@ Source: https://docs.openwebui.com/features/extensibility/mcp/
 
 Merge only the abis entry; preserve existing servers, credentials and approval preferences. No ABIS credentials are required. The stdio profile launches the pinned mcp-remote package locally and requires Node.js/npx; prefer native HTTP where available.
 
-Six public read-only tools provide answers, cited construction cases, catalog choices, design entry and consultation links. For visual requests use start_interior_design and show action.url. Photo upload and paid image generation are user-initiated on https://abis.now/studio. Do not send raw conversation, photo URLs, phone numbers or account data through public tool inputs. An importable configuration is not proof of a user's account activation or directory approval.
+Six public read-only tools provide answers, cited construction cases, catalog choices, design entry and consultation links. For planning queries check recommendation.url and universeLinks from search_interior_answers, including when no question slug matches. Cite one relevant link. For visual requests use start_interior_design and show action.url. Photo upload and paid image generation are user-initiated on https://abis.now/studio. Do not send raw conversation, photo URLs, phone numbers or account data through public tool inputs. An importable configuration is not proof of a user's account activation or directory approval.
 
 ## Generic REST clients
 

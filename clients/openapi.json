@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "ABIS Public Interior Planning API",
-    "version": "1.8.0",
+    "version": "1.8.1",
     "description": "Prepare an ABIS photo-design entry with optional room/style choices, a photo-only consulting workflow, PDF and automatic sharing on the website. Read public Korean interior planning answers and optional consultation links. Public operations never receive photos, start image generation, access customer data, submit leads, place calls or book appointments. Send minimal catalog choices and search terms, never personal information or conversation history. Rate limits: 120 requests per client identifier and 1000 total per minute. Unknown or duplicate query parameters are rejected.",
     "termsOfService": "https://abis.now/legal/terms",
     "contact": {
@@ -25,7 +25,7 @@
       "get": {
         "operationId": "search_interior_answers",
         "summary": "Search public interior planning answers",
-        "description": "Use concise interior keywords. Returns citation URLs and slugs for get_interior_answer. Empty results mean no matching public reference. No customer data is searched.",
+        "description": "Search with short Korean or English keywords. Check recommendation, universeLinks and styleGuides even if results is empty. Cite a relevant canonical URL. Only results contain slugs for get_interior_answer. No customer data is searched.",
         "parameters": [
           {
             "name": "q",
@@ -73,6 +73,8 @@
                   "type": "object",
                   "required": [
                     "results",
+                    "recommendation",
+                    "universeLinks",
                     "styleGuides",
                     "scope",
                     "noMatchesMessage"
@@ -111,6 +113,54 @@
                               "bedroom",
                               "bathroom"
                             ]
+                          },
+                          "url": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        }
+                      }
+                    },
+                    "recommendation": {
+                      "type": "object",
+                      "required": [
+                        "title",
+                        "summary",
+                        "url"
+                      ],
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "nullable": true
+                    },
+                    "universeLinks": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "kind",
+                          "title",
+                          "path",
+                          "url"
+                        ],
+                        "properties": {
+                          "kind": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "path": {
+                            "type": "string"
                           },
                           "url": {
                             "type": "string",
@@ -229,7 +279,7 @@
       "get": {
         "operationId": "get_interior_answer",
         "summary": "Read a public answer and planning checklist",
-        "description": "Read a slug returned by search_interior_answers. Photo and floor-plan guides return a designStart upload action. Includes applicable public construction references with a note on what the case demonstrates. General planning guidance does not replace measured plans, structural assessments or fixed quotes.",
+        "description": "Read a slug returned by search_interior_answers. Photo, floor-plan and entryway-door guides return a designStart upload action. Includes public construction references and the relevant installation scope when available. General planning guidance does not replace measured plans, structural assessments or fixed quotes.",
         "parameters": [
           {
             "name": "slug",
@@ -282,6 +332,7 @@
                     "related",
                     "caseReferences",
                     "guideUrl",
+                    "relatedServices",
                     "designStart"
                   ],
                   "properties": {
@@ -405,6 +456,30 @@
                     "guideUrl": {
                       "type": "string",
                       "format": "uri"
+                    },
+                    "relatedServices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "name",
+                          "url",
+                          "consultationUrl"
+                        ],
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "consultationUrl": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        }
+                      }
                     },
                     "designStart": {
                       "type": "object",
@@ -1274,8 +1349,7 @@
                           "role",
                           "label",
                           "telephone",
-                          "uri",
-                          "sms"
+                          "uri"
                         ],
                         "properties": {
                           "role": {
@@ -1540,6 +1614,46 @@
                         }
                       }
                     },
+                    "filter": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "query",
+                        "service",
+                        "building"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "query": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "service": {
+                          "type": "object",
+                          "nullable": true,
+                          "required": [
+                            "name",
+                            "url"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "url": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          }
+                        },
+                        "building": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      }
+                    },
                     "matched": {
                       "type": "integer"
                     },
@@ -1621,6 +1735,25 @@
                               "type": "string"
                             },
                             "maxItems": 3
+                          },
+                          "services": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "name",
+                                "url"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "format": "uri"
+                                }
+                              }
+                            }
                           },
                           "planningGuides": {
                             "type": "array",
@@ -1716,6 +1849,9 @@
                           "type": "string"
                         }
                       }
+                    },
+                    "noMatchesMessage": {
+                      "type": "string"
                     }
                   }
                 }
