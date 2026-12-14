@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "abis-interior",
-  "version": "1.8.1",
+  "version": "1.9.0",
   "description": "Start an ABIS room photo makeover or 3D floor-plan proposal, compare five interior styles, read public interior guidance and find documented construction cases.",
   "author": {
     "name": "ABIS",
@@ -30,7 +30,7 @@
         "category": "Other",
         "capabilities": [
           "Search interior answers",
-          "Read planning checklists",
+          "Compare two styles on the same room",
           "Room photo makeovers and 3D floor plans",
           "Search real construction cases",
           "Find consultation options"
@@ -123,11 +123,11 @@
         "demo_recording_url": "https://abis.now/review/abis-mcp-walkthrough.mp4"
       },
       "publication": {
-        "release_notes": "Version 1.8.1 returns a direct guide, side-by-side material comparison or remodeling planner for matching searches. Keeps the six public tools and supports circulation and cleaning priorities for the pet-friendly photo guide. Protocol verification at https://abis.now/review/mcp-protocol-1.8.1.json.",
+        "release_notes": "Version 1.9.0 adds direct comparisons of two AI style examples, glossary definitions and exact finished-photo references to the six public tools. Protocol verification at https://abis.now/review/mcp-protocol-1.9.0.json.",
         "translations": {
           "ko-KR": {
             "subtitle": "우리 집 사진으로 시안·제안서까지",
-            "description": "우리 집 사진으로 인테리어 전후 시안을 만들고, 평면도로 가구 배치와 동선을 3D로 확인하세요. AI 대화에서 고른 공간·스타일·관심사를 ABIS Studio로 이어받아 이미지 한 장만 올리면 시작할 수 있습니다."
+            "description": "같은 거실을 두 스타일로 비교하고 우리 집 사진으로 전후 시안을 만드세요. 평면도로는 3D 가구 배치를 제안받고, 실제 시공 사례는 원하는 부분이 보이는 후기 사진으로 확인할 수 있습니다."
           }
         }
       }

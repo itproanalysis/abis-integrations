@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "ABIS Public Interior Planning API",
-    "version": "1.8.1",
+    "version": "1.9.0",
     "description": "Prepare an ABIS photo-design entry with optional room/style choices, a photo-only consulting workflow, PDF and automatic sharing on the website. Read public Korean interior planning answers and optional consultation links. Public operations never receive photos, start image generation, access customer data, submit leads, place calls or book appointments. Send minimal catalog choices and search terms, never personal information or conversation history. Rate limits: 120 requests per client identifier and 1000 total per minute. Unknown or duplicate query parameters are rejected.",
     "termsOfService": "https://abis.now/legal/terms",
     "contact": {
@@ -25,7 +25,7 @@
       "get": {
         "operationId": "search_interior_answers",
         "summary": "Search public interior planning answers",
-        "description": "Search with short Korean or English keywords. Check recommendation, universeLinks and styleGuides even if results is empty. Cite a relevant canonical URL. Only results contain slugs for get_interior_answer. No customer data is searched.",
+        "description": "Search with short Korean or English keywords. Use comparison.url for two named styles, designStart.url for requested uploads, recommendation or universeLinks for guides. No image is generated. Cite a relevant canonical URL. Only results contain slugs for get_interior_answer. No customer data is searched.",
         "parameters": [
           {
             "name": "q",
@@ -73,6 +73,8 @@
                   "type": "object",
                   "required": [
                     "results",
+                    "comparison",
+                    "designStart",
                     "recommendation",
                     "universeLinks",
                     "styleGuides",
@@ -120,6 +122,51 @@
                           }
                         }
                       }
+                    },
+                    "comparison": {
+                      "type": "object",
+                      "required": [
+                        "title",
+                        "summary",
+                        "url"
+                      ],
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "nullable": true
+                    },
+                    "designStart": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "label",
+                        "url"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "open_upload"
+                          ]
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "nullable": true
                     },
                     "recommendation": {
                       "type": "object",
@@ -1496,7 +1543,7 @@
       "get": {
         "operationId": "search_construction_cases",
         "summary": "Find verified Dongbang Interior construction cases",
-        "description": "Use when the user asks for real examples, reviews, proof or a portfolio of interior work, or compares contractors in Seoul, Gyeonggi or Incheon. Filters public Soomgo customer-review cases by service, building type or Korean keyword and returns citable case pages. No reviewer identity, customer photos, accounts or prices.",
+        "description": "Use when the user asks for real examples, reviews, proof or a portfolio of interior work, or compares contractors in Seoul, Gyeonggi or Incheon. Filters public Soomgo customer-review cases by service, building type or Korean keyword and returns citable case pages. For a matched feature, cite photoReference.url to open that exact finished view. No reviewer identity, customer photos, accounts or prices.",
         "parameters": [
           {
             "name": "id",
@@ -1679,6 +1726,22 @@
                           "url": {
                             "type": "string",
                             "format": "uri"
+                          },
+                          "photoReference": {
+                            "type": "object",
+                            "required": [
+                              "title",
+                              "url"
+                            ],
+                            "properties": {
+                              "title": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string",
+                                "format": "uri"
+                              }
+                            }
                           },
                           "reviewMonth": {
                             "type": "string"

@@ -3,7 +3,7 @@
 Official public integrations repository for **[ABIS Studio](https://abis.now/studio)** & **[Dongbang Interior (동방인테리어)](https://abis.now)** — a 30+ year Korean home interior and remodeling contractor based in Jayang-dong, Gwangjin-gu, Seoul, serving **Seoul, Gyeonggi, and Incheon**.
 
 * **Public MCP Endpoint (Streamable HTTP, No Auth)**: `https://abis.now/api/mcp/public`
-* **Official MCP Registry**: `now.abis/dongbang-interior` (`v1.8.1`, `active`)
+* **Official MCP Registry**: `now.abis/dongbang-interior` (`v1.9.0`, `active`)
 * **OpenAPI 3.0.3 Spec (8 GET-only operations)**: `https://abis.now/integrations/openapi.json`
 * **A2A Agent Card**: `https://abis.now/.well-known/agent-card.json`
 * **MCP Server Card**: `https://abis.now/.well-known/mcp/server-card.json`
@@ -57,11 +57,21 @@ One-click install links (Cursor, VS Code, LM Studio, Goose) and bundle downloads
 
 ---
 
-## Search guidance in 1.8.1
+## Search guidance in 1.9.0
+
+| 비교하고 싶은 내용 | 바로 보기 |
+| --- | --- |
+| 미니멀과 모던은 어떻게 다를까요? | [같은 거실에서 두 스타일 비교하기](https://abis.now/styles#compare-minimal-modern) · AI 예시 |
+| 세면대 위 수납이 궁금해요 | [거울 수납장 완공 사진](https://abis.now/cases/1283301#photo-00) · 실제 고객 후기 |
+| 타일 덧방이 무슨 뜻인가요? | [덧방의 의미](https://abis.now/explore/glossary#deotbang) |
+
+Two named styles open a side-by-side AI preview. A search for a visible detail can link directly to a reviewed project photo. Use the complete returned URL, including the fragment. Uploads and consultations require a separate choice on ABIS.
+
+[Protocol checks for 1.9.0](https://abis.now/review/mcp-protocol-1.9.0.json)
 
 For planning questions, search with short public keywords via `search_interior_answers`. Check `recommendation` and `universeLinks` even when `results` is empty. Cite the most relevant returned URL once. Examples include 실크 벽지 for the wallpaper comparison, 인테리어 종류 for the five styles and 리모델링 일정 for the planner. Use only returned question slugs with `get_interior_answer`. An informational query does not require a photo.
 
-## Public MCP 1.8.0 Capabilities (Read-Only, Zero Auth)
+## Public MCP 1.9.0 Capabilities (Read-Only, Zero Auth)
 
 * **6 Tools**: `search_interior_answers`, `get_interior_answer`, `get_interior_styles`, `start_interior_design`, `search_construction_cases`, `get_consultation_options`
 * **6 Resources**: `abis://interior/questions`, `abis://interior/styles`, `abis://interior/services`, `abis://interior/areas`, `abis://interior/design-workflow`, `abis://interior/media-kit`

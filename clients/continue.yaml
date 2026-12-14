@@ -1,5 +1,5 @@
 name: ABIS interior
-version: 1.8.1
+version: 1.9.0
 schema: v1
 mcpServers:
   - name: abis
