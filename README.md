@@ -3,7 +3,7 @@
 Official public integrations repository for **[ABIS Studio](https://abis.now/studio)** & **[Dongbang Interior (동방인테리어)](https://abis.now)** — a 30+ year Korean home interior and remodeling contractor based in Jayang-dong, Gwangjin-gu, Seoul, serving **Seoul, Gyeonggi, and Incheon**.
 
 * **Public MCP Endpoint (Streamable HTTP, No Auth)**: `https://abis.now/api/mcp/public`
-* **Official MCP Registry**: `now.abis/dongbang-interior` (`v1.8.0`, `active`)
+* **Official MCP Registry**: `now.abis/dongbang-interior` (`v1.8.1`, `active`)
 * **OpenAPI 3.0.3 Spec (8 GET-only operations)**: `https://abis.now/integrations/openapi.json`
 * **A2A Agent Card**: `https://abis.now/.well-known/agent-card.json`
 * **MCP Server Card**: `https://abis.now/.well-known/mcp/server-card.json`
