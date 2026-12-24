@@ -66,7 +66,8 @@ One-click install links (Cursor, VS Code, LM Studio, Goose) and bundle downloads
 | 도배, 샷시, 화장실 비용이 궁금해요 | [공사별 평균과 금액 범위](https://abis.now/questions/interior-price-by-work) · 숨고 공개 자료 |
 | 계약금과 잔금은 언제 내나요? | [네 번으로 나누는 예시](https://abis.now/questions/interior-payment-schedule) |
 | 하자보수기간은 몇 년인가요? | [공사별 1·2·3년 표](https://abis.now/questions/interior-warranty-period) |
-| 공정표나 동의서 양식이 필요해요 | [엑셀 공정표](https://abis.now/questions/half-self-schedule) · [워드 동의서](https://abis.now/questions/interior-consent-form) |
+| 공정표·동의서·하자 점검표 양식이 필요해요 | [엑셀 공정표·역산 일정 계산기](https://abis.now/questions/half-self-schedule) · [워드 동의서](https://abis.now/questions/interior-consent-form) · [입주 전 하자 점검표](https://abis.now/questions/interior-defect-inspection) |
+| 계약금·중도금·잔금 계산기가 필요해요 | [공사대금 4분할 계산기 (10·40·35·15%)](https://abis.now/questions/interior-payment-schedule#payment-calculator) · [무료 양식 3종 허브](https://abis.now/planner) |
 
 `search_construction_cases` accepts a Seoul `district` such as 광진구 or 노원구 and can return the contractor's posted budget and duration for matching sites. These are posted figures, not quotes or a per-pyeong rate. `get_interior_answer` adds `freeTemplate` when a guide has a free Excel or Word file.
 
