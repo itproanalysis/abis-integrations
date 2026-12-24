@@ -1,6 +1,6 @@
-# ABIS connector bundle 1.9.0
+# ABIS connector bundle 1.11.0
 
-MCP 1.9.0 · 22 client profiles · checked 2026-12-14
+MCP 1.11.0 · 22 client profiles · checked 2026-12-19
 
 Public MCP: https://abis.now/api/mcp/public
 

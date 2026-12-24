@@ -3,7 +3,7 @@
 Official public integrations repository for **[ABIS Studio](https://abis.now/studio)** & **[Dongbang Interior (동방인테리어)](https://abis.now)** — a 30+ year Korean home interior and remodeling contractor based in Jayang-dong, Gwangjin-gu, Seoul, serving **Seoul, Gyeonggi, and Incheon**.
 
 * **Public MCP Endpoint (Streamable HTTP, No Auth)**: `https://abis.now/api/mcp/public`
-* **Official MCP Registry**: `now.abis/dongbang-interior` (`v1.9.0`, `active`)
+* **Official MCP Registry**: `now.abis/dongbang-interior` (`v1.11.0`, `active`)
 * **OpenAPI 3.0.3 Spec (8 GET-only operations)**: `https://abis.now/integrations/openapi.json`
 * **A2A Agent Card**: `https://abis.now/.well-known/agent-card.json`
 * **MCP Server Card**: `https://abis.now/.well-known/mcp/server-card.json`
@@ -17,10 +17,10 @@ Official public integrations repository for **[ABIS Studio](https://abis.now/stu
 | :--- | :--- | :--- |
 | **ABIS Studio (Photo / Floor Plan 3D)** | https://abis.now/studio | Try room photo makeovers or floor-plan 3D layouts without signing up (daily limits apply; Korean UI). |
 | **Free Remodeling Planner & Checklist** | https://abis.now/planner | Build a custom 12-step construction timeline, quote-omission checklist, and copyable contractor comparison sheet (login-free). |
-| **10 Seoul · Gyeonggi · Incheon Area Guides** | https://abis.now/areas | Local remodeling guides for Gwangjin, Seongdong, Songpa, Gangdong, Gangnam, Dongdaemun/Jungnang, Mapo/Yongsan, Guri/Hanam, Seongnam/Bundang, and Incheon. |
+| **11 Seoul · Gyeonggi · Incheon Area Guides** | https://abis.now/areas | Local remodeling guides for Gwangjin, Seongdong, Songpa, Gangdong, Gangnam, Nowon/Gangbuk/Dobong, Dongdaemun/Jungnang, Mapo/Yongsan, Guri/Hanam, Seongnam/Bundang, and Incheon. |
 | **5 Interior Styles Before/After Comparison** | https://abis.now/styles | Interactive drag-to-compare slider across Modern, Natural, Minimal, Classic, and Vintage AI examples. |
-| **44 Sourced Interior Planning Guides** | https://abis.now/questions | Practical Korean remodeling checklists backed by real construction cases (Markdown mirrors at `/index.md`). |
-| **20 Verified Construction Cases** | https://abis.now/cases | Documented Soomgo reviews (4.8 rating, 39 reviews) with before/after photos and zero reviewer PII. |
+| **57 Interior Planning Guides** | https://abis.now/questions | Korean guides on costs, contracts, schedules and materials, with sources where figures are quoted (Markdown mirrors at `/index.md`). |
+| **30 Construction Case Pages** | https://abis.now/cases | 20 customer reviews and 10 contractor-posted sites with photos, linked to the original Soomgo listing. |
 
 ---
 
@@ -57,21 +57,24 @@ One-click install links (Cursor, VS Code, LM Studio, Goose) and bundle downloads
 
 ---
 
-## Search guidance in 1.9.0
+## What's new in 1.11.0
 
-| 비교하고 싶은 내용 | 바로 보기 |
+| 궁금한 내용 | 바로 보기 |
 | --- | --- |
-| 미니멀과 모던은 어떻게 다를까요? | [같은 거실에서 두 스타일 비교하기](https://abis.now/styles#compare-minimal-modern) · AI 예시 |
-| 세면대 위 수납이 궁금해요 | [거울 수납장 완공 사진](https://abis.now/cases/1283301#photo-00) · 실제 고객 후기 |
-| 타일 덧방이 무슨 뜻인가요? | [덧방의 의미](https://abis.now/explore/glossary#deotbang) |
+| 서울에서 실제로 얼마에 고쳤나요? | [서울 현장 9곳의 공개 예산과 기간](https://abis.now/seoul-interior) |
+| 턴키와 반셀프는 어떻게 다를까요? | [맡기는 범위와 책임 비교](https://abis.now/questions/turnkey-interior) |
+| 도배, 샷시, 화장실 비용이 궁금해요 | [공사별 평균과 금액 범위](https://abis.now/questions/interior-price-by-work) · 숨고 공개 자료 |
+| 계약금과 잔금은 언제 내나요? | [네 번으로 나누는 예시](https://abis.now/questions/interior-payment-schedule) |
+| 하자보수기간은 몇 년인가요? | [공사별 1·2·3년 표](https://abis.now/questions/interior-warranty-period) |
+| 공정표나 동의서 양식이 필요해요 | [엑셀 공정표](https://abis.now/questions/half-self-schedule) · [워드 동의서](https://abis.now/questions/interior-consent-form) |
 
-Two named styles open a side-by-side AI preview. A search for a visible detail can link directly to a reviewed project photo. Use the complete returned URL, including the fragment. Uploads and consultations require a separate choice on ABIS.
+`search_construction_cases` accepts a Seoul `district` such as 광진구 or 노원구 and can return the contractor's posted budget and duration for matching sites. These are posted figures, not quotes or a per-pyeong rate. `get_interior_answer` adds `freeTemplate` when a guide has a free Excel or Word file.
 
-[Protocol checks for 1.9.0](https://abis.now/review/mcp-protocol-1.9.0.json)
+[Protocol checks for 1.11.0](https://abis.now/review/mcp-protocol-1.11.0.json)
 
 For planning questions, search with short public keywords via `search_interior_answers`. Check `recommendation` and `universeLinks` even when `results` is empty. Cite the most relevant returned URL once. Examples include 실크 벽지 for the wallpaper comparison, 인테리어 종류 for the five styles and 리모델링 일정 for the planner. Use only returned question slugs with `get_interior_answer`. An informational query does not require a photo.
 
-## Public MCP 1.9.0 Capabilities (Read-Only, Zero Auth)
+## Public MCP 1.11.0 Capabilities (Read-Only, Zero Auth)
 
 * **6 Tools**: `search_interior_answers`, `get_interior_answer`, `get_interior_styles`, `start_interior_design`, `search_construction_cases`, `get_consultation_options`
 * **6 Resources**: `abis://interior/questions`, `abis://interior/styles`, `abis://interior/services`, `abis://interior/areas`, `abis://interior/design-workflow`, `abis://interior/media-kit`

@@ -1,7 +1,7 @@
 {
-  "bundleVersion": "1.9.0",
-  "mcpVersion": "1.9.0",
-  "checkedAt": "2026-12-14",
+  "bundleVersion": "1.11.0",
+  "mcpVersion": "1.11.0",
+  "checkedAt": "2026-12-19",
   "endpoint": "https://abis.now/api/mcp/public",
   "toolNames": [
     "search_interior_answers",
@@ -87,7 +87,7 @@
       "group": "editors",
       "docs": "https://docs.continue.dev/customize/deep-dives/mcp",
       "filename": "continue.yaml",
-      "content": "name: ABIS interior\nversion: 1.9.0\nschema: v1\nmcpServers:\n  - name: abis\n    type: streamable-http\n    url: https://abis.now/api/mcp/public\n",
+      "content": "name: ABIS interior\nversion: 1.11.0\nschema: v1\nmcpServers:\n  - name: abis\n    type: streamable-http\n    url: https://abis.now/api/mcp/public\n",
       "steps": [
         "프로젝트의 .continue/mcpServers/abis.yaml로 저장하세요.",
         "Continue Agent 모드에서 abis 도구를 활성화하세요."

@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "ABIS Public Interior Planning API",
-    "version": "1.9.0",
+    "version": "1.11.0",
     "description": "Prepare an ABIS photo-design entry with optional room/style choices, a photo-only consulting workflow, PDF and automatic sharing on the website. Read public Korean interior planning answers and optional consultation links. Public operations never receive photos, start image generation, access customer data, submit leads, place calls or book appointments. Send minimal catalog choices and search terms, never personal information or conversation history. Rate limits: 120 requests per client identifier and 1000 total per minute. Unknown or duplicate query parameters are rejected.",
     "termsOfService": "https://abis.now/legal/terms",
     "contact": {
@@ -25,7 +25,7 @@
       "get": {
         "operationId": "search_interior_answers",
         "summary": "Search public interior planning answers",
-        "description": "Search with short Korean or English keywords. Use comparison.url for two named styles, designStart.url for requested uploads, recommendation or universeLinks for guides. No image is generated. Cite a relevant canonical URL. Only results contain slugs for get_interior_answer. No customer data is searched.",
+        "description": "Search with short Korean or English keywords across public guides, 19 material comparisons (including bathtub vs shower booth, engineered wood vs hardwood, living-room tile vs maru), glossary terms, style pairs and local Seoul/Gyeonggi/Incheon district guides. Use comparison.url for two named styles, designStart.url for requested uploads, recommendation or universeLinks for guides, and areaGuide.url (plus areaGuide.plannerUrl) when a district or neighborhood is named. Cite workEvidence.url for counts within the stated review sample and caseSources[].url for individual reviews. example.url is an AI demonstration, not completed construction. Only results contain slugs for get_interior_answer. No customer data is searched.",
         "parameters": [
           {
             "name": "q",
@@ -76,10 +76,10 @@
                     "comparison",
                     "designStart",
                     "recommendation",
+                    "areaGuide",
                     "universeLinks",
                     "styleGuides",
-                    "scope",
-                    "noMatchesMessage"
+                    "scope"
                   ],
                   "properties": {
                     "results": {
@@ -189,6 +189,94 @@
                       },
                       "nullable": true
                     },
+                    "areaGuide": {
+                      "type": "object",
+                      "required": [
+                        "title",
+                        "summary",
+                        "neighborhoods",
+                        "url",
+                        "plannerUrl",
+                        "localRecords"
+                      ],
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "neighborhoods": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "plannerUrl": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "localRecords": {
+                          "type": "object",
+                          "required": [
+                            "reviewCount",
+                            "portfolio"
+                          ],
+                          "properties": {
+                            "reviewCount": {
+                              "type": "integer"
+                            },
+                            "portfolio": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "required": [
+                                  "region",
+                                  "name",
+                                  "buildingType",
+                                  "postedBudget",
+                                  "duration",
+                                  "works",
+                                  "url"
+                                ],
+                                "properties": {
+                                  "region": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "buildingType": {
+                                    "type": "string"
+                                  },
+                                  "postedBudget": {
+                                    "type": "string"
+                                  },
+                                  "duration": {
+                                    "type": "string"
+                                  },
+                                  "works": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string",
+                                    "format": "uri"
+                                  }
+                                }
+                              }
+                            },
+                            "note": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "nullable": true
+                    },
                     "universeLinks": {
                       "type": "array",
                       "items": {
@@ -257,8 +345,252 @@
                         "public-interior-knowledge"
                       ]
                     },
+                    "workEvidence": {
+                      "type": "object",
+                      "required": [
+                        "key",
+                        "guide",
+                        "first",
+                        "second",
+                        "question",
+                        "claim",
+                        "advice",
+                        "url",
+                        "counts",
+                        "sample",
+                        "records"
+                      ],
+                      "properties": {
+                        "key": {
+                          "type": "string"
+                        },
+                        "guide": {
+                          "type": "string"
+                        },
+                        "first": {
+                          "type": "string"
+                        },
+                        "second": {
+                          "type": "string"
+                        },
+                        "question": {
+                          "type": "string"
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "advice": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "counts": {
+                          "type": "object",
+                          "required": [
+                            "population",
+                            "total",
+                            "first",
+                            "both"
+                          ],
+                          "properties": {
+                            "population": {
+                              "type": "string"
+                            },
+                            "total": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "first": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "both": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          }
+                        },
+                        "sample": {
+                          "type": "object",
+                          "required": [
+                            "label",
+                            "count",
+                            "start",
+                            "end",
+                            "source",
+                            "url",
+                            "method"
+                          ],
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "start": {
+                              "type": "string"
+                            },
+                            "end": {
+                              "type": "string"
+                            },
+                            "source": {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            "url": {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            "method": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "records": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "month",
+                              "title",
+                              "url"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "month": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string",
+                                "format": "uri"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "type": "object",
+                      "required": [
+                        "question",
+                        "request",
+                        "observation",
+                        "limitation",
+                        "url"
+                      ],
+                      "properties": {
+                        "question": {
+                          "type": "string"
+                        },
+                        "request": {
+                          "type": "string"
+                        },
+                        "observation": {
+                          "type": "string"
+                        },
+                        "limitation": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    "caseSources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "title",
+                          "reviewMonth",
+                          "registeredWork",
+                          "url"
+                        ],
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "reviewMonth": {
+                            "type": "string"
+                          },
+                          "registeredWork": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "observation": {
+                            "type": "string"
+                          },
+                          "photoScope": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        }
+                      }
+                    },
                     "noMatchesMessage": {
                       "type": "string"
+                    },
+                    "contractor": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "summary",
+                        "rating",
+                        "reviewCount",
+                        "telephone",
+                        "url",
+                        "casesUrl",
+                        "consultationUrl",
+                        "note"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "rating": {
+                          "type": "number"
+                        },
+                        "reviewCount": {
+                          "type": "integer"
+                        },
+                        "telephone": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "casesUrl": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "consultationUrl": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "note": {
+                          "type": "string"
+                        }
+                      }
                     }
                   }
                 }
@@ -551,6 +883,188 @@
                         }
                       },
                       "nullable": true
+                    },
+                    "workEvidence": {
+                      "type": "object",
+                      "required": [
+                        "key",
+                        "guide",
+                        "first",
+                        "second",
+                        "question",
+                        "claim",
+                        "advice",
+                        "url",
+                        "counts",
+                        "sample",
+                        "records"
+                      ],
+                      "properties": {
+                        "key": {
+                          "type": "string"
+                        },
+                        "guide": {
+                          "type": "string"
+                        },
+                        "first": {
+                          "type": "string"
+                        },
+                        "second": {
+                          "type": "string"
+                        },
+                        "question": {
+                          "type": "string"
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "advice": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "counts": {
+                          "type": "object",
+                          "required": [
+                            "population",
+                            "total",
+                            "first",
+                            "both"
+                          ],
+                          "properties": {
+                            "population": {
+                              "type": "string"
+                            },
+                            "total": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "first": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "both": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          }
+                        },
+                        "sample": {
+                          "type": "object",
+                          "required": [
+                            "label",
+                            "count",
+                            "start",
+                            "end",
+                            "source",
+                            "url",
+                            "method"
+                          ],
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "start": {
+                              "type": "string"
+                            },
+                            "end": {
+                              "type": "string"
+                            },
+                            "source": {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            "url": {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            "method": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "records": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "month",
+                              "title",
+                              "url"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "month": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string",
+                                "format": "uri"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "type": "object",
+                      "required": [
+                        "question",
+                        "request",
+                        "observation",
+                        "limitation",
+                        "url"
+                      ],
+                      "properties": {
+                        "question": {
+                          "type": "string"
+                        },
+                        "request": {
+                          "type": "string"
+                        },
+                        "observation": {
+                          "type": "string"
+                        },
+                        "limitation": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    "freeTemplate": {
+                      "type": "object",
+                      "required": [
+                        "label",
+                        "url",
+                        "note"
+                      ],
+                      "properties": {
+                        "label": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "note": {
+                          "type": "string"
+                        }
+                      }
                     }
                   }
                 }
@@ -725,6 +1239,7 @@
                     "action",
                     "uploadHint",
                     "acceptedImageFormats",
+                    "preparation",
                     "maxImageSizeMB",
                     "deliverable",
                     "styleGuideUrl",
@@ -792,6 +1307,9 @@
                       "items": {
                         "type": "string"
                       }
+                    },
+                    "preparation": {
+                      "type": "string"
                     },
                     "maxImageSizeMB": {
                       "type": "integer"
@@ -1459,7 +1977,7 @@
                     },
                     "reviewCount": {
                       "type": "integer",
-                      "example": 39
+                      "example": 40
                     },
                     "casesUrl": {
                       "type": "string",
@@ -1543,7 +2061,7 @@
       "get": {
         "operationId": "search_construction_cases",
         "summary": "Find verified Dongbang Interior construction cases",
-        "description": "Use when the user asks for real examples, reviews, proof or a portfolio of interior work, or compares contractors in Seoul, Gyeonggi or Incheon. Filters public Soomgo customer-review cases by service, building type or Korean keyword and returns citable case pages. For a matched feature, cite photoReference.url to open that exact finished view. No reviewer identity, customer photos, accounts or prices.",
+        "description": "Use when the user asks for real examples, reviews, proof or a portfolio of interior work, or compares contractors in Seoul, Gyeonggi or Incheon. Filters public Soomgo customer-review cases by service, building type, Seoul district or Korean keyword and returns citable case pages. With a district, portfolio lists contractor-posted sites with budget and duration; these are listings, not final prices. For a matched feature, cite photoReference.url to open that exact finished view. No reviewer identity, customer photos, accounts or prices.",
         "parameters": [
           {
             "name": "id",
@@ -1596,6 +2114,17 @@
             }
           },
           {
+            "name": "district",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 20,
+              "example": "광진구"
+            }
+          },
+          {
             "name": "limit",
             "in": "query",
             "required": false,
@@ -1621,6 +2150,140 @@
                     "source"
                   ],
                   "properties": {
+                    "workEvidence": {
+                      "type": "object",
+                      "required": [
+                        "key",
+                        "guide",
+                        "first",
+                        "second",
+                        "question",
+                        "claim",
+                        "advice",
+                        "url",
+                        "counts",
+                        "sample",
+                        "records"
+                      ],
+                      "properties": {
+                        "key": {
+                          "type": "string"
+                        },
+                        "guide": {
+                          "type": "string"
+                        },
+                        "first": {
+                          "type": "string"
+                        },
+                        "second": {
+                          "type": "string"
+                        },
+                        "question": {
+                          "type": "string"
+                        },
+                        "claim": {
+                          "type": "string"
+                        },
+                        "advice": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "counts": {
+                          "type": "object",
+                          "required": [
+                            "population",
+                            "total",
+                            "first",
+                            "both"
+                          ],
+                          "properties": {
+                            "population": {
+                              "type": "string"
+                            },
+                            "total": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "first": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "both": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          }
+                        },
+                        "sample": {
+                          "type": "object",
+                          "required": [
+                            "label",
+                            "count",
+                            "start",
+                            "end",
+                            "source",
+                            "url",
+                            "method"
+                          ],
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "count": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "start": {
+                              "type": "string"
+                            },
+                            "end": {
+                              "type": "string"
+                            },
+                            "source": {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            "url": {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            "method": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "records": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "month",
+                              "title",
+                              "url"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "month": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string",
+                                "format": "uri"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
                     "business": {
                       "type": "object",
                       "required": [
@@ -1667,7 +2330,8 @@
                         "id",
                         "query",
                         "service",
-                        "building"
+                        "building",
+                        "districts"
                       ],
                       "properties": {
                         "id": {
@@ -1698,6 +2362,12 @@
                         "building": {
                           "type": "string",
                           "nullable": true
+                        },
+                        "districts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
                         }
                       }
                     },
@@ -1742,6 +2412,14 @@
                                 "format": "uri"
                               }
                             }
+                          },
+                          "region": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "reviewUrl": {
+                            "type": "string",
+                            "format": "uri"
                           },
                           "reviewMonth": {
                             "type": "string"
@@ -1841,6 +2519,62 @@
                               }
                             },
                             "maxItems": 4
+                          }
+                        }
+                      }
+                    },
+                    "portfolio": {
+                      "type": "object",
+                      "required": [
+                        "note",
+                        "guideUrl",
+                        "sites"
+                      ],
+                      "properties": {
+                        "note": {
+                          "type": "string"
+                        },
+                        "guideUrl": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "sites": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "region",
+                              "name",
+                              "buildingType",
+                              "postedBudget",
+                              "duration",
+                              "works",
+                              "url"
+                            ],
+                            "properties": {
+                              "region": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "buildingType": {
+                                "type": "string"
+                              },
+                              "postedBudget": {
+                                "type": "string"
+                              },
+                              "duration": {
+                                "type": "string"
+                              },
+                              "works": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string",
+                                "format": "uri"
+                              }
+                            }
                           }
                         }
                       }
@@ -2211,8 +2945,8 @@
     "/api/public/interior/areas": {
       "get": {
         "operationId": "get_service_areas",
-        "summary": "Read Dongbang Interior's ten Seoul/Gyeonggi/Incheon service-area guides",
-        "description": "Return the ten capital-region service-area pages (Gwangjin, Seongdong, Songpa, Gangdong, Gangnam, Dongdaemun/Jungnang, Mapo/Yongsan, Guri/Hanam, Seongnam/Bundang, Incheon) with local housing context, site-check points, FAQs, canonical URLs and remodeling planner links. Public facts only; no customer data.",
+        "summary": "Read Dongbang Interior's eleven Seoul/Gyeonggi/Incheon service-area guides",
+        "description": "Return the eleven capital-region service-area pages (Gwangjin, Seongdong, Songpa, Gangdong, Gangnam, Dongdaemun/Jungnang, Mapo/Yongsan, Guri/Hanam, Seongnam/Bundang, Incheon) with local housing context, site-check points, FAQs, canonical URLs and remodeling planner links. Public facts only; no customer data.",
         "responses": {
           "200": {
             "description": "Public information only",

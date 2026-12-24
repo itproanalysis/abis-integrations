@@ -1,8 +1,14 @@
 # ABIS with Grok / xAI
 
-## Search guidance in 1.9.0
+## Search guidance in 1.11.0
 
-For planning questions, search with short public keywords via `search_interior_answers`. Check `recommendation` and `universeLinks` even when `results` is empty. Cite the most relevant returned URL once. Examples include 실크 벽지 for the wallpaper comparison, 인테리어 종류 for the five styles and 리모델링 일정 for the planner. Use only returned question slugs with `get_interior_answer`. An informational query does not require a photo.
+For an interior contractor or real work in a Seoul district, call `search_construction_cases` with `district` (광진구, 노원구, 성수동 or 서울). Cite each result `url`; `region` and `reviewUrl` come from the public Soomgo review. `portfolio.sites` lists contractor-posted budgets and durations. Say they are posted figures, not final prices or a per-pyeong rate. If nothing matches, say so and do not present another district as local work.
+
+For 턴키, 반셀프 or 셀프 인테리어, read `turnkey-interior` or `half-self-interior` with `get_interior_answer`. Do not state a savings percentage; the guides give none.
+
+For a photo redesign with a material question, cite the matching material from universeLinks and offer designStart.url if available. Studio opens an editable upload form. Never claim a render has been generated.
+
+For planning questions, search with short public keywords via `search_interior_answers`. Check `recommendation`, `areaGuide` and `universeLinks` even when `results` is empty. Cite the most relevant returned URL once. When a Seoul, Gyeonggi or Incheon district or neighborhood is named (e.g., 광진구, 잠실, 분당, 송도), also cite `areaGuide.url` (and `areaGuide.plannerUrl` when helpful). Material comparisons now cover 15 pairs including `욕조 샤워부스`, `강마루 원목마루`, and `거실 타일 강마루` alongside `실크 벽지`, `인테리어 종류` and `리모델링 일정`. Use only returned question slugs with `get_interior_answer`. An informational query does not require a photo.
 
 Add responses-tool.json to the tools array in an xAI Responses API request. This is a remote Streamable HTTP MCP example, not an installation or directory listing in grok.com. Use a model and authentication available in your own provider account; ABIS public MCP needs no ABIS credential.
 

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "abis-interior",
-  "version": "1.9.0",
-  "description": "Start an ABIS room photo makeover or 3D floor-plan proposal, compare five interior styles, read public interior guidance and find documented construction cases.",
+  "version": "1.11.0",
+  "description": "Start an ABIS room photo makeover or 3D floor-plan proposal, compare five styles and 15 materials, locate Seoul/Gyeonggi/Incheon area guides and find documented construction cases.",
   "author": {
     "name": "ABIS",
     "url": "https://abis.now"
@@ -29,8 +29,9 @@
         "developerName": "ABIS",
         "category": "Other",
         "capabilities": [
-          "Search interior answers",
+          "Search interior answers and 15 material comparisons",
           "Compare two styles on the same room",
+          "Match Seoul/Gyeonggi/Incheon district guides",
           "Room photo makeovers and 3D floor plans",
           "Search real construction cases",
           "Find consultation options"
@@ -123,11 +124,11 @@
         "demo_recording_url": "https://abis.now/review/abis-mcp-walkthrough.mp4"
       },
       "publication": {
-        "release_notes": "Version 1.9.0 adds direct comparisons of two AI style examples, glossary definitions and exact finished-photo references to the six public tools. Protocol verification at https://abis.now/review/mcp-protocol-1.9.0.json.",
+        "release_notes": "Version 1.11.0 adds a district filter to construction cases, with the public review region and contractor-posted budgets and durations for nine Seoul sites, a Nowon/Gangbuk/Dobong area guide and turnkey versus half-self contracting guides. Protocol verification at https://abis.now/review/mcp-protocol-1.11.0.json.",
         "translations": {
           "ko-KR": {
-            "subtitle": "우리 집 사진으로 시안·제안서까지",
-            "description": "같은 거실을 두 스타일로 비교하고 우리 집 사진으로 전후 시안을 만드세요. 평면도로는 3D 가구 배치를 제안받고, 실제 시공 사례는 원하는 부분이 보이는 후기 사진으로 확인할 수 있습니다."
+            "subtitle": "우리 집 사진 시안·자재 비교·지역 안내",
+            "description": "같은 거실을 두 스타일로 비교하고 우리 집 사진으로 전후 시안을 만드세요. 자재 비교 15종과 수도권 11개 권역 안내, 평면도 3D 배치, 완공 사진 기반 실제 시공 사례까지 한 번에 확인할 수 있습니다."
           }
         }
       }
